@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brandMark">⚑</span> BANNERFALL <span id="brandSub">tactics</span></div>
+    <div id="missionInfo"></div>
+    <div id="topButtons">
+      <button id="btnHelp" title="How to play (H)">? Help</button>
+      <button id="btnSound" title="Toggle sound (M)">♪ Sound</button>
+      <button id="btnRestart" title="Restart mission (R)">↻ Restart</button>
+    </div>
+  </header>
+  <main id="stage">
+    <div id="boardWrap">
+      <canvas id="board" width="768" height="576"></canvas>
+      <div id="phaseBanner" class="hidden"></div>
+      <div id="overlay" class="hidden"></div>
+    </div>
+    <aside id="panel">
+      <div id="objective"></div>
+      <div id="unitCard"></div>
+      <div id="actions"></div>
+      <button id="btnEndTurn">End Turn ⏎</button>
+      <div id="logTitle">Battle log</div>
+      <div id="log"></div>
+    </aside>
+  </main>
+  <footer id="hintbar"></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

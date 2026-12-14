@@ -1,0 +1,99 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #14161f; --panel: #1e2233; --panel2: #262c42; --ink: #e8e4d8; --dim: #9aa3b8;
+  --ember: #e8862e; --ember2: #f4b04a; --blue: #4a9edd; --red: #d94f4f; --green: #58b368;
+  --line: #343c58;
+}
+html, body { height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #232946 0%, var(--bg) 60%);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow-x: hidden;
+}
+#app { max-width: 1120px; margin: 0 auto; padding: 10px 14px 6px; }
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 8px 4px 10px; border-bottom: 1px solid var(--line);
+}
+#brand { font-size: 26px; letter-spacing: 4px; font-weight: bold; color: var(--ember2); }
+#brandMark { color: var(--ember); }
+#brandSub { font-size: 14px; letter-spacing: 6px; color: var(--dim); text-transform: uppercase; }
+#missionInfo { flex: 1; text-align: center; color: var(--dim); font-size: 15px; }
+#missionInfo b { color: var(--ink); }
+#topButtons button, #btnEndTurn, .actBtn, .bigBtn {
+  font-family: inherit; cursor: pointer; color: var(--ink);
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 12px; font-size: 14px;
+}
+#topButtons button:hover, .actBtn:hover:not(:disabled), .bigBtn:hover { border-color: var(--ember); color: var(--ember2); }
+#stage { display: flex; gap: 14px; margin-top: 12px; align-items: flex-start; }
+#boardWrap { position: relative; flex: none; }
+#board {
+  display: block; border: 2px solid var(--line); border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #20263a; cursor: pointer;
+}
+#phaseBanner {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%);
+  font-size: 40px; letter-spacing: 6px; font-weight: bold; color: var(--ember2);
+  text-shadow: 0 3px 18px rgba(0,0,0,.8); pointer-events: none; text-transform: uppercase;
+  transition: opacity .3s;
+}
+#overlay {
+  position: absolute; inset: 0; border-radius: 8px;
+  background: rgba(12,14,22,.86); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 30px;
+}
+.hidden { display: none !important; }
+#overlay h1 { font-size: 44px; letter-spacing: 5px; color: var(--ember2); margin-bottom: 6px; }
+#overlay h2 { font-size: 30px; letter-spacing: 3px; color: var(--ember2); margin-bottom: 10px; }
+#overlay p { color: var(--dim); max-width: 560px; line-height: 1.55; margin-bottom: 14px; font-size: 15.5px; }
+#overlay .bigBtn { font-size: 18px; padding: 10px 26px; margin: 4px; background: #3a2c1c; border-color: var(--ember); }
+#overlay .missionRow { display: flex; gap: 10px; margin: 8px 0 4px; flex-wrap: wrap; justify-content: center; }
+#overlay .missionCard {
+  width: 190px; padding: 14px 12px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; cursor: pointer; text-align: left;
+}
+#overlay .missionCard:hover { border-color: var(--ember); }
+#overlay .missionCard h3 { color: var(--ember2); font-size: 16px; margin-bottom: 5px; }
+#overlay .missionCard p { font-size: 13px; margin: 0; }
+#overlay table { border-collapse: collapse; margin: 6px 0 14px; font-size: 14px; }
+#overlay td, #overlay th { border: 1px solid var(--line); padding: 5px 12px; text-align: left; }
+#overlay th { color: var(--ember2); }
+#panel {
+  flex: 1; min-width: 250px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+}
+#objective { font-size: 14.5px; line-height: 1.45; color: var(--dim); border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+#objective b { color: var(--ember2); }
+#unitCard { min-height: 118px; }
+#unitCard .uName { font-size: 20px; font-weight: bold; }
+#unitCard .uClass { color: var(--dim); font-size: 13.5px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.hpBar { height: 12px; background: #10131f; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 4px 0 8px; }
+.hpFill { height: 100%; background: linear-gradient(90deg, #3f9e57, #6fce82); transition: width .3s; }
+.hpFill.enemy { background: linear-gradient(90deg, #b03a3a, #e06a5a); }
+#unitCard .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; font-size: 14px; color: var(--dim); }
+#unitCard .stats b { color: var(--ink); float: right; }
+#unitCard .apPips { font-size: 17px; letter-spacing: 3px; color: var(--ember2); }
+#actions { display: flex; gap: 8px; flex-wrap: wrap; min-height: 34px; }
+.actBtn:disabled { opacity: .38; cursor: default; }
+.actBtn.armed { border-color: var(--ember); color: var(--ember2); background: #3a2c1c; }
+#btnEndTurn {
+  font-size: 18px; padding: 11px; letter-spacing: 2px; font-weight: bold;
+  background: linear-gradient(180deg, #8a5420, #6e4216); border-color: var(--ember); color: #ffe9c9;
+}
+#btnEndTurn:hover:not(:disabled) { background: linear-gradient(180deg, #a3651f, #7d4c18); }
+#btnEndTurn:disabled { opacity: .4; cursor: default; }
+#logTitle { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); }
+#log { font-size: 13.5px; line-height: 1.5; color: var(--dim); height: 168px; overflow-y: auto; }
+#log .good { color: #8fd79c; } #log .bad { color: #f0937f; } #log .sys { color: var(--ember2); }
+#hintbar { text-align: center; color: var(--dim); font-size: 13.5px; padding: 9px 0 4px; }
+kbd {
+  background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 5px; font-family: inherit; font-size: 12.5px;
+}
+@media (max-width: 1060px) {
+  #stage { flex-direction: column; align-items: center; }
+  #panel { width: 100%; max-width: 768px; }
+  #board { max-width: 96vw; height: auto; }
+}
